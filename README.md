@@ -1,10 +1,95 @@
+<!-- This file is published as the README of the public releases repository at every release. The screenshots it
+     shows live in that repository's screenshots/ folder and are copies of the app's own guide figures (plus the
+     app icon); when a screen changes, copy the new figure there by hand. -->
+<img src="screenshots/logo.png" width="80" alt="The pistudio logo: a π on a violet tile with an orange playhead">
+
 # pistudio
 
-pistudio is an app for recording a music cover one part at a time, syncing the takes, composing a multicam
-video and exporting it for Reels, Shorts, TikTok and YouTube. It runs on your own computer, on Windows and, in a
-first build, on a Mac: there is no account and nothing is hosted.
+pistudio records a music cover one part at a time, syncs the takes by their sound, composes a multicam video and
+exports it for Reels, Shorts, TikTok and YouTube. It runs on your own computer, on Windows and, in a first build, on
+a Mac. There is no account and nothing is hosted: your recordings stay on your disk, and the only thing the app asks
+the network for is its own update.
 
-This repository holds the installers and nothing else. The source is kept elsewhere.
+This repository holds the installers and this page; the source is kept elsewhere.
+
+![Compose: a 9:16 reel on the stage, the cameras panel, the layout picker and the multicam timeline](screenshots/compose.avif)
+
+## What it does
+
+A song in pistudio is one place for everything: the parts you record or import, their sync, the cut and the exported
+videos.
+
+![The Songs page: each song's cover, its parts and where it stands](screenshots/songs.avif)
+
+### Record, one part at a time
+
+Plug in your audio interface and pistudio records its inputs at once, each into its own track: sing into one
+microphone while the guitar comes in on another input, and each recording becomes its own take. The takes you
+already kept, a click track and a count-in in beats play in your headphones, with a countdown to get in place and a
+lyrics panel that scrolls the words while you sing. The app measures your interface's latency with three test
+pulses, so new takes land where you played them.
+
+![Record: the interface's inputs on the left, the live camera stage, a paired phone's card on the right](screenshots/record.avif)
+
+### Your phone is the camera
+
+Scan a QR code and the phone's browser becomes a camera: nothing to install on the phone. It shows a live preview
+on the Record page, films beside the computer at the size and rate you pick (up to 4K, HEVC where the phone offers
+it, the lens of your choice) and sends the clip over Wi-Fi or a USB cable. The clip stays on the phone until the
+computer confirms it holds the same file, byte for byte, so a dropped connection or a closed page loses nothing.
+Several phones can film one take for a multicam cover. Native Android and iPhone camera apps exist as well; they
+are not published here yet.
+
+<img src="screenshots/phone-page.avif" alt="The phone page: connected, live on the computer, with the camera and link controls" width="300">
+
+### Sync takes care of itself
+
+Every take is lined up to the song by the sound it shares with the anchor, usually your finished mix or your first
+take. The Sync page says how sure each alignment is, measures a camera's clock drift and corrects it, and the beat
+grid is found for you, filling in the BPM. A take with nothing to correlate lines up by claps, by start marks or by
+hand, and a lip-sync check compares picture and sound frame by frame.
+
+![Sync: every take lined up to the master, with its confidence and offset](screenshots/sync.avif)
+
+### An auto-director proposes the cut
+
+The director listens to who plays, bar by bar, and proposes the cut: the camera that carries the part, two cameras
+side by side when two play together, and no shot shorter than you allow. The whole proposal shows on the timeline
+before anything changes; apply it in one step, keep the shots you made by hand, and undo it like anything else.
+
+![The auto-director's proposal on the timeline: ghost shots over the current cut](screenshots/compose-proposal.avif)
+
+Then make the cut yours: press a camera's number while the song plays to cut live, choose layouts (full frame, side
+by side, stacked, a grid, picture in picture and more), punch in with animated zooms, add titles, time the lyrics as
+captions, and give a shot a different take of the same part. Each track's sound has a cleaning chain — noise
+removal, a compressor, a loudness target — and a hook finder marks the strongest bars of the song, ready to become
+a Reel.
+
+### Fix a take without recording it again
+
+Edit take trims a take, or suggests the trim itself; frames the picture with zoom, quarter turns and mirror, with
+9:16, 1:1 and 16:9 guides; picks the poster frame; hides stretches from the auto-director; splits a recording that
+holds two run-throughs into two takes; keeps your notes on the take; and exports the take alone. Nothing is cut on
+disk, and every edit can be undone.
+
+![Edit take: the framing rectangle over the picture, and the strip of frames with the trim](screenshots/edit-take.avif)
+
+### Export for every platform
+
+Presets for YouTube (1080p and 4K), Instagram Reels, YouTube Shorts, TikTok, square and portrait: the right size,
+frame rate and loudness, encoded on the graphics card where there is one, with a quick draft to check the cut
+first. Chapters and a description are drafted for you, subtitles export as SRT, and the whole timeline exports to
+DaVinci Resolve or Final Cut Pro if you want to finish there.
+
+<img src="screenshots/compose-export.avif" alt="The Output tab: the Instagram Reels preset and a finished draft render" width="380">
+
+### And throughout
+
+- Every change lands in the song's history: undo on every page, named versions, and two versions compared side by
+  side.
+- A song backs up to a folder or a .zip and restores anywhere; beside its files it is a plain `song.json`.
+- The app speaks English, Brazilian Portuguese and Spanish, with an illustrated guide inside (**How to use**).
+- Everything works with the mouse, and everything has a key; the keys can be changed in Settings.
 
 ## Install
 
@@ -88,8 +173,11 @@ delete your library folder and `%APPDATA%\pistudio` by hand afterwards.
 
 ## Em português
 
-O pistudio é um app para Windows que grava um cover uma parte de cada vez, sincroniza as gravações e monta um vídeo
-com várias câmeras. Baixe `pistudio-Setup-X.Y.Z.exe` na [versão mais recente](../../releases/latest) e execute. O
+O pistudio grava um cover uma parte de cada vez com a sua interface de áudio, usa o celular como câmera (basta ler
+um código QR na página Gravar), sincroniza as gravações pelo som que elas compartilham, propõe os cortes com um
+diretor automático e exporta para Reels, Shorts, TikTok e YouTube — tudo no seu computador, sem conta e sem nuvem.
+O app fala português do Brasil, com um guia ilustrado dentro dele. Baixe `pistudio-Setup-X.Y.Z.exe` na
+[versão mais recente](../../releases/latest) e execute. O
 Windows avisa que protegeu o computador, porque o instalador ainda não é assinado: escolha **Mais informações** e
 depois **Executar assim mesmo**. A instalação pergunta se é só para você (sem direitos de administrador) ou para
 todos que usam o computador (em Arquivos de Programas, com a permissão do Windows). O pistudio precisa do ffmpeg 8
@@ -105,8 +193,11 @@ sozinho: baixe o `.dmg` mais novo e substitua o app. O ffmpeg vem do Homebrew (`
 
 ## En español
 
-pistudio es una aplicación para Windows que graba un cover parte por parte, sincroniza las tomas y compone un vídeo
-con varias cámaras. Descarga `pistudio-Setup-X.Y.Z.exe` de la [versión más reciente](../../releases/latest) y
+pistudio graba un cover parte por parte con tu interfaz de audio, usa el teléfono como cámara (basta leer un código
+QR en la página Grabar), sincroniza las tomas por el sonido que comparten, propone los cortes con un director
+automático y exporta para Reels, Shorts, TikTok y YouTube — todo en tu equipo, sin cuenta y sin nube. La aplicación
+habla español, con una guía ilustrada dentro. Descarga `pistudio-Setup-X.Y.Z.exe` de la
+[versión más reciente](../../releases/latest) y
 ejecútalo. Windows avisa de que protegió el equipo, porque el instalador todavía no está firmado: elige **Más
 información** y después **Ejecutar de todas formas**. La instalación pregunta si es solo para ti (sin derechos de
 administrador) o para cualquiera que use el equipo (en Archivos de programa, con el permiso de Windows). pistudio
